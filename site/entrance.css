@@ -1,0 +1,152 @@
+/* The same recorded tracks are available in the player and on the bench. */
+#menu[data-mode=voice],#f-voices{width:min(228px,86vw);padding:7px;box-shadow:0 12px 40px #03191645}
+#menu[data-mode=voice]{bottom:53px}
+.voiceDock{position:relative}
+#f-voices{position:absolute;right:0;top:calc(100% + 5px);z-index:25;background:#11342f;border-radius:13px;border:1px solid #7a9e94;max-height:calc(100dvh - 80px);overflow:auto}
+#menu .voices button,#f-voices button{width:100%;display:flex;align-items:center;justify-content:space-between;padding:8px 11px;border:0;border-radius:8px;text-align:left;height:auto;min-height:40px}
+#menu .voices span,#f-voices span{padding:0;border:0;display:grid;gap:1px;font:14px dm,'Microsoft YaHei',sans-serif;color:inherit}
+#menu .voices small,#f-voices small{font:12px dm,sans-serif;opacity:.79;letter-spacing:0;text-transform:none;margin:0}
+#f-voices button.on{background:#345c50;color:#ffe29a}
+#f-voices button:not(:hover,:focus,.on){background:none}
+#f-voices .voices small{color:#cae6df;opacity:1}
+#menu .voices small{color:#3a6758;opacity:1}
+#transport button{min-width:32px}
+@media(orientation:landscape) and (max-height:560px){#menu[data-mode=voice]{bottom:46px}}
+.fhead [data-f=reel] i{font-style:normal}
+.fhead [data-f=voice]{gap:5px}
+.voiceCredit{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--green);margin:12px 0}
+@media(max-height:520px){
+ #menu[data-mode=voice]{bottom:42px;max-height:calc(100dvh - 48px)}
+ #menu .voices button,#f-voices button{padding-block:4px}
+}
+@media(max-width:710px){
+ #reel span,.fhead [data-f=reel] i,.fhead [data-f=voice] svg:first-child{display:none}
+ #f-voices{right:-82px}
+}
+@media(max-width:410px){
+ #transport #voice svg:first-child{display:none}
+ #reel{width:28px;flex-shrink:0}
+ .fhead b{font-size:14px}
+ .fhead [data-f=voice]{gap:2px}
+}
+@media(max-width:370px){
+ .fhead [data-f=quit] svg,.bar:has(#reel:not([hidden])) .fig{display:none}
+ .fhead b{max-width:66px;line-height:1}
+ .bar .fig{display:none}
+}
+/* Two full-frame transitions. The real lab is ready behind the last shot. */
+body:has(.flyover){overflow:hidden}
+.flyover{
+ position:fixed;inset:0;z-index:101;background:#051b1d;isolation:isolate;color:#fff9df;overflow:hidden;
+ --pad:max(4.6vw,19px);--beam:#ffcc70;--soft:#a5dbca;--inset:max(5.5dvh,16px);
+ font-family:dm,'Microsoft YaHei',sans-serif;touch-action:manipulation;
+}
+.flyover:focus{outline:none}
+.flyover canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.foHud,.foCopy,.foSub,.foMark,.foProgress{position:absolute;z-index:2}
+.foHud{top:max(var(--inset),env(safe-area-inset-top));left:max(var(--pad),env(safe-area-inset-left));right:max(var(--pad),env(safe-area-inset-right));display:flex;align-items:center;gap:9px}
+.foHud strong{font:normal clamp(16px,1.7vw,28px) display,serif;letter-spacing:-.02em;margin-right:auto;text-shadow:0 1px 8px #001815}
+.foHud strong:before{content:'';display:inline-block;width:.49em;height:.49em;transform:rotate(45deg);margin:0 .7em .06em .12em;background:var(--beam);box-shadow:0 0 15px #ffc25199}
+.foHud button{min-height:39px;background:#092723bd;color:#fff8df;border:1px solid #d4ecce66;padding:7px 13px;border-radius:24px;font-weight:600;backdrop-filter:blur(8px);gap:6px;font-size:14px}
+.foHud button:hover,.foHud button:focus-visible{background:#194e44;border-color:#ffcd74}
+.foHud button.foSound{padding:7px;width:39px;min-width:39px}
+.foCopy{left:6.35%;top:45%;width:40%;pointer-events:none;will-change:opacity,transform}
+.foCopy em,.foMark{font:500 clamp(12px,.95vw,18px) mono,monospace;letter-spacing:.12em;color:var(--soft)}
+.foCopy em{display:flex;align-items:center;color:var(--beam);gap:12px}
+.foCopy em:before{content:'';width:30px;height:2px;background:currentColor}
+.foCopy strong{display:block;font:normal clamp(34px,5vw,98px)/1.04 display,serif;letter-spacing:-.025em;margin:.32em 0 .28em;color:#fff7df;text-wrap:balance}
+:lang(zh) .foCopy strong{font:bold clamp(30px,4.7vw,94px)/1.23 'Microsoft YaHei',sans-serif;letter-spacing:.01em}
+.foCopy p{font-size:clamp(14px,1.37vw,26px);margin:0;line-height:1.45;color:#d4eee0;text-wrap:balance;max-width:24em}
+.foMark{right:var(--pad);bottom:calc(var(--inset) + 9px);font-size:clamp(10px,.92vw,15px)}
+.foSub{bottom:11%;left:50%;transform:translateX(-50%);text-align:center;width:max-content;max-width:min(84%,54em);font-size:clamp(15px,1.3vw,23px);background:#041714d4;border-radius:9px;color:#fffcf2;padding:9px 17px;text-wrap:balance;line-height:1.46}
+.foSub:empty{display:none}
+.foProgress{bottom:max(var(--inset),env(safe-area-inset-bottom));height:2px;left:var(--pad);right:var(--pad);background:#d5ffeb30}
+.foProgress i{display:block;background:#ffd98d;height:100%;transform-origin:left;box-shadow:0 0 10px #ffce7088}
+@media(max-aspect-ratio: 11/10){
+ .foCopy{left:8%;top:24%;width:84%;text-align:center}
+ .foCopy em{justify-content:center}
+ .foCopy em:before{display:none}
+ .foCopy strong,:lang(zh) .foCopy strong{font-size:clamp(27px,7.3vw,62px)}
+ .foCopy p{font-size:clamp(13px,3.3vw,20px);margin:auto}
+ .foSub{font-size:clamp(13px,3.2vw,18px);max-width:91%;padding:6px 10px;bottom:10%}
+ .foHud{gap:5px}
+ .foHud button{font-size:13px;min-height:35px;padding:6px 10px}
+ .foHud button.foSound{width:35px;min-width:35px}
+}
+@media(max-height:520px){
+ .flyover{--inset:12px}
+ .foCopy strong,:lang(zh) .foCopy strong{font-size:clamp(22px,4.4vw,40px)}
+ .foHud button{min-height:32px;font-size:12px;padding:5px 10px}
+ .foHud button.foSound{width:32px;min-width:32px}
+ .foSub{font-size:13px;max-width:92%;bottom:9%;padding:4px 9px;line-height:1.35}
+ .foMark{bottom:16px;font-size:9px}
+ .foCopy p{font-size:13px}.foCopy em{font-size:10px}
+}
+/* Live entrance controls and audio identity remain available after a replay. */
+#end{--pad:16px;--inset:13px;isolation:isolate}
+#end .foHud{left:auto;top:12px;right:13px;gap:6px;z-index:5}
+#end .foHud button{padding:7px 11px;min-height:35px;font-size:13px}
+.foHud .foPause,#end .foHud .foPause,#end .foHud .foSound{padding:7px;min-width:35px}
+#end .foProgress{bottom:1px;left:0;right:0}
+#end[data-stage=idle] .foProgress,.entranceCC:empty{display:none}
+#end .machineview,#end .after{overflow:hidden}
+#end .after{padding-top:57px;padding-bottom:76px}
+#end .after p{max-width:min(43%,400px);text-wrap:pretty}
+#end.still *{animation-play-state:paused!important}
+#end .entranceCC{font-size:clamp(13px,1vw,17px);bottom:10px;line-height:1.32}
+.foHud button.foSound.blocked,#end button.foSound.blocked{width:auto;padding:6px 11px;max-width:none;color:#ffdb96}
+#listen{flex-shrink:0;padding:7px 9px;border:1px solid #9cc5ab;color:#115441;background:#f4fcf4}
+#listen:hover{background:#cce8d0}
+#who small{letter-spacing:.1px}
+#voice[data-track=cast],.fhead [data-f=voice][data-track=cast]{font-weight:750;letter-spacing:.045em}
+#transport #voice[data-track=cast]{border-color:#f3d38b;color:#fff0ca}
+#f-coach small.accent{font:11px dm,'Microsoft YaHei',sans-serif;letter-spacing:0;color:#356755;white-space:nowrap}
+@media(max-width:650px){
+ #end .after{padding:54px 6% 74px}
+ #end .after p{max-width:100%;font-size:14px;margin:0}
+ #end .foHud{gap:5px;top:9px;right:9px}
+ #end .after strong{font-size:clamp(24px,6vw,30px)}
+ #end .after .minor button,#end .after .gold{font-size:14px;padding:9px 12px}
+ #end .entranceCC{font-size:12px;max-width:96%;left:2%;width:96%;bottom:7px}
+ #who small{font-size:10px}
+ #listen{padding:6px}
+ .foHud .foPause{padding:6px;width:35px}
+}
+@media(max-width:435px){
+ #transport #voice{font-size:11px;gap:3px}
+ #transport #voice svg:first-child{display:none}
+ .foHud .foSound.blocked span{display:none}
+ .foHud button.foSound.blocked{padding:6px}
+ .foHud .foSkip{gap:3px;padding:6px 9px}
+ .foHud strong{font-size:14px}
+}
+@media(max-width:375px){
+ #transport{gap:1px;padding-inline:4px}
+ #transport #captions{gap:4px}
+ #transport #voice{padding:5px}
+ #transport #voice svg{display:none}
+ #end .after{gap:6px}
+ #end .after .gold,#end .after .minor button{font-size:13px;padding:8px 10px}
+ #who{flex-wrap:wrap;gap:2px 6px}
+ #who small{font-size:9px}
+ #f-coach small.accent{font-size:10px}
+}
+@media(orientation:landscape) and (max-height:560px){
+ #end .after{padding:35px 5% 59px;gap:7px}
+ #end .after .gold,#end .after .minor button{font-size:13px;padding:7px 11px}
+ #end .after p{font-size:14px;width:43%;max-width:43%;margin:0}
+ #end .foHud{top:7px;right:10px}
+ #end .entranceCC{font-size:12px;bottom:4px;padding:6px 10px}
+ #end .after strong{font-size:clamp(23px,4.3vw,36px)}
+ #f-coach small.accent{font-size:10px}
+}
+@media(orientation:landscape) and (max-height:345px){
+ #end .after{padding:29px 5% 48px;gap:4px}
+ #end .after p{font-size:13px;line-height:1.28}
+ #end .after small{font-size:10px}
+ #end .after .minor button{font-size:12px;padding:4px 10px}
+}
+#f-voices .voices b{max-width:none;white-space:nowrap;font:inherit;font-weight:700;line-height:1.25}
+#f-coach small.accent{text-transform:none}
+.rowitem .past{margin-left:auto;white-space:nowrap;font-size:11px;font-weight:500;color:#4b6a60}
+.rowitem .past+.check{margin-left:0}

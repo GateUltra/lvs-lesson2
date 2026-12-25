@@ -1,0 +1,276 @@
+1
+00:00:00,000 --> 00:00:02,670
+Zwei Zeichnungen desselben Inverters.
+
+2
+00:00:02,670 --> 00:00:06,599
+Eine ist so klein wie eine Postkarte, die andere füllt den Tisch.
+
+3
+00:00:06,599 --> 00:00:11,920
+Folge dem verzweigten Draht zu zwei Transistoren.
+
+4
+00:00:11,920 --> 00:00:14,222
+Wie viele Netze sind das?
+
+5
+00:00:14,222 --> 00:00:21,326
+Nur eins. Auch gerade gezogen verbindet es dieselben zwei Pins.
+
+6
+00:00:21,326 --> 00:00:24,050
+Für LVS brauchen wir eine Referenz.
+
+7
+00:00:24,050 --> 00:00:29,795
+Wir beginnen mit dem Schaltplan, das Layout folgt später.
+
+8
+00:00:29,795 --> 00:00:32,020
+Oben liegt der PMOS.
+
+9
+00:00:32,020 --> 00:00:36,085
+Beachte den kleinen Kreis am Gate.
+
+10
+00:00:36,085 --> 00:00:38,460
+Oben mp1, unten mn1.
+
+11
+00:00:38,460 --> 00:00:44,759
+Jedes Bauteil braucht einen eigenen Knoten.
+
+12
+00:00:44,759 --> 00:00:47,670
+Drei Pins pro Transistor.
+
+13
+00:00:47,670 --> 00:00:53,063
+G steht für Gate, D für Drain, S für Source.
+
+14
+00:00:53,063 --> 00:00:56,540
+Die Source liegt einmal oben und einmal unten.
+
+15
+00:00:56,540 --> 00:00:59,450
+Lies die Pinbezeichnungen.
+
+16
+00:00:59,450 --> 00:01:05,791
+Von Eingang a aus gehören beide Zweige zum selben Draht.
+
+17
+00:01:05,791 --> 00:01:09,870
+Wähle die beiden Pins, die a erreicht.
+
+18
+00:01:09,870 --> 00:01:13,084
+Halte am Gate an.
+
+19
+00:01:13,084 --> 00:01:19,302
+Beide Gates teilen a. Drei Linien, aber nur ein Netzname.
+
+20
+00:01:19,302 --> 00:01:25,404
+Folge y zurück. Die beiden Drains bilden dort das zweite Netz.
+
+21
+00:01:25,404 --> 00:01:31,678
+Ohne die Versorgung fehlen zwei wichtige Verbindungen.
+
+22
+00:01:31,678 --> 00:01:36,740
+Wähle jede Source und dann ihr Versorgungsnetz.
+
+23
+00:01:36,740 --> 00:01:39,234
+Nutze den Schaltplan links.
+
+24
+00:01:39,234 --> 00:01:42,370
+PMOS an VDD, NMOS an VSS.
+
+25
+00:01:42,370 --> 00:01:46,939
+Mit Ein- und Ausgang sind es vier Netze.
+
+26
+00:01:46,939 --> 00:01:50,890
+Sammle Port- und Netznamen in einer Menge.
+
+27
+00:01:50,890 --> 00:01:54,567
+Gleiche Namen kommen nur einmal vor.
+
+28
+00:01:54,567 --> 00:01:56,850
+Hebe beide Bauteile heraus.
+
+29
+00:01:56,850 --> 00:02:01,844
+Schiebe die vier Netze nach rechts, die Pins bleiben verbunden.
+
+30
+00:02:01,844 --> 00:02:04,610
+Ein bipartiter Graph.
+
+31
+00:02:04,610 --> 00:02:09,008
+Jede Kante verbindet ein Bauteil mit einem Netz.
+
+32
+00:02:09,008 --> 00:02:13,680
+Eine Kante hat drei Angaben.
+
+33
+00:02:13,680 --> 00:02:17,324
+Bauteil mn1, Pin G, Netz a.
+
+34
+00:02:17,324 --> 00:02:21,100
+Bei mn1 führt D zu y und S zu VSS.
+
+35
+00:02:21,100 --> 00:02:25,342
+Drei Kanten für einen Transistor.
+
+36
+00:02:25,342 --> 00:02:27,430
+Verbinde beide Drains.
+
+37
+00:02:27,430 --> 00:02:32,031
+Kann derselbe Ausgang zwei Kanten aufnehmen?
+
+38
+00:02:32,031 --> 00:02:34,900
+Ja. Beide führen zu y.
+
+39
+00:02:34,900 --> 00:02:42,496
+Zwei Bauteile mit je drei Pins ergeben sechs Kanten.
+
+40
+00:02:42,496 --> 00:02:44,720
+Öffne den Schaltplanteil der Datei.
+
+41
+00:02:44,720 --> 00:02:48,988
+Das Layout bleibt zunächst ausgeblendet.
+
+42
+00:02:48,988 --> 00:02:50,980
+Lies ID und Typ.
+
+43
+00:02:50,980 --> 00:02:56,074
+Erzeuge für jeden Pin eine beschriftete Kante.
+
+44
+00:02:56,074 --> 00:02:58,290
+a existiert schon.
+
+45
+00:02:58,290 --> 00:03:03,719
+Verwende den Knoten erneut und füge die neue Gate-Kante hinzu.
+
+46
+00:03:03,719 --> 00:03:08,030
+Von den Netzen aus gezählt ergeben zwei Gates,
+
+47
+00:03:08,030 --> 00:03:12,762
+zwei Drains und zwei Versorgungspins sechs Kanten.
+
+48
+00:03:12,762 --> 00:03:17,210
+Ich verschiebe die Bauteile und leite y um.
+
+49
+00:03:17,210 --> 00:03:19,916
+Beobachte die Liste rechts.
+
+50
+00:03:19,916 --> 00:03:21,660
+Keine Zeile ändert sich.
+
+51
+00:03:21,660 --> 00:03:28,214
+Länge, Biegung und Anordnung erhalten die Pinverbindungen.
+
+52
+00:03:28,214 --> 00:03:32,710
+Der Grad zählt die Kanten am Knoten.
+
+53
+00:03:32,710 --> 00:03:36,686
+Beide Signalnetze haben Grad zwei.
+
+54
+00:03:36,686 --> 00:03:40,380
+Ich vertausche Gate und Drain unten.
+
+55
+00:03:40,380 --> 00:03:44,546
+Die Summen stimmen. Würdest du freigeben?
+
+56
+00:03:44,546 --> 00:03:49,830
+Prüfe den unteren Transistor anhand der Referenz.
+
+57
+00:03:49,830 --> 00:03:52,671
+Repariere zwei Verbindungen.
+
+58
+00:03:52,671 --> 00:03:56,180
+G gehört an a und D an y.
+
+59
+00:03:56,180 --> 00:03:59,690
+Die Pinbezeichnungen entscheiden.
+
+60
+00:03:59,690 --> 00:04:04,790
+Zwei Pins desselben Bauteils können am selben Netz liegen.
+
+61
+00:04:04,790 --> 00:04:08,609
+Beide Einträge bleiben nötig.
+
+62
+00:04:08,609 --> 00:04:13,990
+Das Modell hat drei Pins. Andere Modelle enthalten auch den Bulk.
+
+63
+00:04:13,990 --> 00:04:17,475
+Lies alle vorhandenen Pins.
+
+64
+00:04:17,475 --> 00:04:20,010
+Dokumentiere die Typen,
+
+65
+00:04:20,010 --> 00:04:24,930
+vier Netze und alle sechs Pinverbindungen.
+
+66
+00:04:24,930 --> 00:04:28,830
+Zwei Bauteile, vier Netze, sechs Kanten.
+
+67
+00:04:28,830 --> 00:04:33,717
+Folge der oberen Source zurück zum Schaltplan.
+
+68
+00:04:33,717 --> 00:04:36,390
+Die Referenz steht.
+
+69
+00:04:36,390 --> 00:04:42,479
+Im Labor verbirgt sich ein Fehler in scheinbar gewöhnlichen Pins.
+

@@ -1,0 +1,25 @@
+/* Single 16:9 print of the live lesson with no player controls. */
+html,body{width:100%;height:100%;overflow:hidden}
+.wrap{width:100%;margin:0}
+header,.intro,aside,footer,.bar button,#transport,#begin{display:none!important}
+.columns{display:block}
+.player{border:none;border-radius:0;box-shadow:none}
+.bar{height:70px;gap:18px;background:#113d32;color:#fffbeb;padding:0 52px}
+.fig{color:#ffda8a;font-size:19px;letter-spacing:2px;border-color:#5c8579;padding-right:21px}
+#topic{font-size:25px;color:#fff9e4;font-weight:600;margin:0}
+.bar::after{content:'Silicon Studio    /    LVS 02';font:500 19px mono;letter-spacing:1px;white-space:pre;margin-left:auto;color:#ffdc96}
+.surface{height:654px;aspect-ratio:auto}
+#view{background:radial-gradient(#a7b9b42f .8px,transparent 1px) 0 0/23px 23px}
+.mentor{height:176px;padding:10px 60px 10px 76px;gap:36px}
+#who{font-size:24px;letter-spacing:.1px;gap:15px}#who small{font-size:16px;padding-left:16px}
+.mentor #cc{font-weight:500;font-size:27px;line-height:1.37;margin-top:6px;min-height:0}
+html:lang(zh) .mentor #cc{font-size:28px;line-height:1.5}
+#portrait{width:148px}
+#scene .overlaytag{display:none}
+*{animation:none!important;transition:none!important}
+/* Fixed print geometry, independent of the responsive player. */
+#player #board #surface{height:654px;max-height:none;aspect-ratio:auto}
+#player .bar{height:70px;padding:0 52px}
+#player .mentor{height:176px;padding:10px 60px 10px 76px}
+#player .mentor #portrait{height:148px;width:148px;min-width:148px}
+

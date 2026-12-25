@@ -1,0 +1,46 @@
+# 01 · Which drawing is right?
+desk|0|Two engineers have handed us drawings of the same inverter. One fits on a postcard. The other sprawls across the desk.|两位工程师拿来了同一个反相器的图。一张只有明信片大，另一张却铺满了桌面。
+trace|0|Follow the copper from the input. It splits, takes two turns, and ends at two different transistors. How many nets did you just follow?|从输入沿着铜线追踪。它分了岔，拐了弯，最后接到两个晶体管。你刚刚经过了几个网络？
+same|0|Only one. We could straighten every bend and still reach the same two pins. Let's record exactly what those pins touch.|只有一个。把弯线全部拉直，仍能到达同样的两个引脚。我们把它们的连接记下来。
+scope|0|Layout versus schematic, or LVS, needs a reference. We'll build it from the schematic first. The layout can wait.|版图与原理图对比，简称 LVS，需要一份基准。今天先从原理图建立基准，版图稍后再看。
+# 02 · Identify the devices
+pair|0|Here is the entire circuit from the course file. The transistor at the top is a P MOS. Look for the little circle at its gate.|这是课程样例中的完整电路。上面是 P 沟道晶体管，注意它栅极上的小圆圈。
+ids|0|Its name is mp1. Down below sits mn1, our N MOS. Give each device its own node, even if the symbols look alike.|它叫 mp1。下方的 N 沟道晶体管叫 mn1。即使符号相近，每个器件也要有自己的节点。
+pins|0|This example records three pins per transistor. G is the gate, D the drain, and S the source. Watch where each label lands.|本例中每个晶体管记录三个引脚。G 是栅极，D 是漏极，S 是源极。看清它们分别在哪儿。
+model|0|The source is at the top on one device and at the bottom on the other. Always read the pin label before tracing a wire.|一个器件的源极在上方，另一个在下方。追线之前，先读引脚标记。
+# 03 · Trace one net
+input|0|Start at the input port, a. At this junction, the two branches still belong to a single continuous conductor.|从输入端口 a 出发。经过这个连接点，两条分支仍属于同一条连续导线。
+hunt|0|Your turn. Touch both pins reached by a. Stop at each gate. Don't cross through the transistor to the other side.|轮到你了。点出输入 a 能到达的两个引脚。走到栅极就停，不能穿过晶体管。 
+fans|0|The upper gate and the lower gate share a. On the page we drew three wire segments. In memory we only need one net name.|上下两个栅极共用 a。纸上画了三段线，存储时只要一个网络名。
+out|0|Move across to the output, y. Trace it back from the right. The two drains meet here, on a second net.|现在移到输出 y，从右侧往回找。两个漏极在这里汇合，构成第二个网络。
+# 04 · Complete the supplies
+rails|0|Have we finished? Imagine taking the inverter off its power supply. Two important connections would disappear from our record.|这就完了吗？想象把反相器的供电撤走。记录里就少了两条重要的连接。
+supply|0|Complete the two source connections yourself. Pick a source pin, then tap its supply rail. Use the schematic as your guide.|请补上两个源极的连接。先选一个源极，再点它对应的供电网络。可以对照左边的原理图。
+four|0|The P device goes up to VDD. The N device goes down to VSS. Counting input and output as well, we have four nets.|上面的 P 管接 VDD，下面的 N 管接 VSS。加上输入和输出，一共有四个网络。
+union|0|When reading the file, collect the port names and all the names on the pins. Keep each distinct name once. A set does just that.|读取文件时，收集端口名和引脚上的网络名。相同的名称只留一次，用集合就能做到。
+# 05 · Assemble the graph
+lift|0|Now lift the two devices off the drawing. Keep their names. Pull the four nets to the other side and keep the pins attached.|现在把两个器件从图纸上提起来，保留器件名。四个网络移到另一边，引脚连接也跟过去。
+bipart|0|We call this a bipartite graph. A square represents a device. A circle represents a net. Every edge runs between those two groups.|这叫二分图。方块代表器件，圆圈代表网络。每条边都跨在这两组节点之间。
+edge|0|Read this edge aloud. Device mn1, pin G, net a. Those three fields tell us precisely which terminal belongs to which net.|把这条边读出来。器件 mn1，引脚 G，网络 a。三个字段就能说清哪个端子接到了哪里。
+triple|0|Stay with mn1. Its drain takes us to y, and its source takes us to VSS. That's three edges on one transistor.|继续看 mn1。它的漏极接 y，源极接 VSS。一个晶体管已经贡献了三条边。
+wire|0|I've left two gaps in the graph. Connect the two drains. Can a single output node accept both edges?|我在图上留了两处空缺。请把两个漏极接好。同一个输出节点能接收两条边吗？
+six|0|Yes. Both drains end at y. Two devices with three recorded pins each give six edges. A shared net still gets one edge per pin.|可以。两个漏极都接 y。两个器件，每个记录三个引脚，所以共有六条边。共用网络时，每个引脚仍各算一条。
+# 06 · Build from the file
+file|0|Let's try the same operation on the actual input. Open the schematic section of tiny L V S. Leave the layout section closed.|在原始输入上再做一遍。打开样例文件里的原理图这一段，暂时收起版图数据。
+walk|0|For each device, read its identifier and type. Then walk through its pin table. Every entry gives you one labelled edge.|依次读出器件的编号和类型，再遍历它的引脚表。表里的每一项都生成一条带引脚标记的边。
+dedup|0|Here comes a again. The set already contains that name, so reuse the circle. We still append a fresh edge for this gate.|又遇到了 a。集合里已有这个名字，所以复用原来的圆圈。这个栅极仍要新增一条边。
+count|0|Check the result from the net side. Two gate connections, two drain connections, and one at each supply. They add up to six.|从网络一侧反过来验算。输入连两个栅极，输出连两个漏极，电源和地各连一个引脚。合计六条边。
+# 07 · The redraw test
+redraw|1|May I borrow your diagram? I'll slide the devices apart and carry the output all the way around the back. Watch the edge list.|借你的图一用。我把两个器件拉开，输出线绕到后面。请盯着右侧的连接清单。
+invariant|1|Not a single row changed. A bend, a longer line, even a different order on the page leaves the same labelled connections.|一行都没变。拐弯、延长走线，甚至改变纸上的排列顺序，都保留着同样的引脚连接。
+degree|1|Here is another quick test. Count the edges arriving at each circle. That number is its degree. The two signal nets both have degree two.|还有一种快速检查。数一数每个圆圈上接了几条边，这个数叫作度。两个信号网络的度都是二。
+swap|1|Now I'll quietly exchange the gate and drain connections on the lower device. Everything still adds up. Would you sign this drawing?|现在，我悄悄调换下管的栅极和漏极连接。所有总数都对得上。你愿意签字放行吗？
+# 08 · A false pass
+repair|1|Put the lower device right. Select each suspect pin and reconnect it to the net specified in the reference. You have two connections to repair.|请修好下管。选中有疑问的引脚，按基准重新连接网络。一共有两处连接需要修复。
+diff|1|Look closely at the gate. It belongs to a. The drain belongs to y. We needed the pin labels to tell these two drawings apart.|看清栅极，它应该接 a。漏极应该接 y。要分清这两张图，引脚标记是关键。
+parallel|1|In another design two pins might even land on the very same net. If we kept only the two endpoints, we'd lose a pin record.|在其他设计里，同一器件的两个引脚甚至可能接到同一网络。只保留两个端点，就会漏掉一个引脚记录。
+limits|1|Our input names just three pins per device. Other models may include a body terminal. Always build from the pin records you actually have.|本例每个器件只列了三个引脚。其他模型可能还包含体端。建图时，要以实际的引脚记录为准。
+# 09 · Handoff
+audit|0|Let's hand over a graph somebody else can check. List the device types, name all four nets, and keep those six pin records together.|现在交出一份别人也能复查的图。写出器件类型，列全四个网络，保留六条引脚记录。
+gold|0|Compare it with the course example. Two devices, four nets, six edges. For a final check, trace the row for the upper source back to the drawing.|和课程样例核对一下。两个器件，四个网络，六条边。最后把上管源极这一行追溯回原理图。
+conclude|0|You now have the schematic half of an LVS check. In the lab, you'll get a much less obvious fault. Start with the pin that looks perfectly ordinary.|你已经建好了 LVS 的原理图基准。实验室里还有一个更隐蔽的故障。就从看起来再普通不过的引脚查起吧。

@@ -1,0 +1,155 @@
+/* Illustrated course navigator and compact lab controls */
+#tabs{gap:2px;justify-content:space-between;padding:7px 9px}
+#tabs button{font-size:13px;gap:4px;min-height:36px;padding:7px 4px;flex:1}
+#sidebar{padding:9px}
+.chapter.illustrated{min-height:48px;padding:5px 8px;gap:9px;display:flex;line-height:1.25}
+.chapter.illustrated .sceneThumb{width:50px;flex:none;border-radius:5px;box-shadow:0 2px 3px #113f371c}
+.chapter.illustrated small,.ticket small{display:block;font:600 10px/1.4 mono,'Microsoft YaHei',sans-serif;letter-spacing:1px;opacity:.8;margin-bottom:2px}
+.chapter.illustrated b{font-size:13px}
+.chapter.illustrated time,.stepLine time{font:12px mono;color:#45675d}
+.taskCount,.stepLine{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font-size:13px;font-weight:600}
+.taskCount{border-top:1px solid #dcded1;padding:10px 8px 7px;margin-top:6px}
+.taskCount small{background:#fff1cc;color:#774e17;padding:3px 8px;border-radius:9px;margin-left:auto;font:12px mono}
+.stepLine{padding:6px 9px;min-height:32px}
+.stepLine svg{color:#a4631e;flex:none}
+.stepLine time{margin-left:auto}
+.stepLine:hover,.stepLine.focus{background:#fff2d2}
+.stepLine.checked,.stepLine.checked svg{color:#0d7357}
+.stepLine.checked{background:#e6f4e5}
+.footbuttons.launchers{gap:8px;margin-top:6px;padding-top:10px}
+.launchers button{min-height:50px;padding:9px;font-size:13px}
+.launchers .outline{flex:0 1 auto}
+.launchers .ticket{display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:left;line-height:1.35;background:linear-gradient(110deg,#0a382f,#176253);border:1px solid #194e3d;box-shadow:0 3px 8px #133c361d}
+.ticket svg:first-child,.ticket small{color:#ffe29c;opacity:1}
+.ticket:hover{filter:brightness(1.17)}
+.padBook{display:grid;gap:12px;padding:9px}
+.padBook h3{margin:0}.padBook textarea{padding:10px;width:100%;min-height:min(31vh,290px);background:#fffef8;border:1px solid #bdcfc3;border-radius:9px;color:var(--pine);resize:vertical;font:15px/1.7 dm,'Microsoft YaHei',sans-serif}
+.padBook #marks{display:flex;gap:5px;flex-wrap:wrap}.padBook #marks button{background:#e6f1e0;padding:6px 10px;font-family:mono}
+.bioHead{display:flex;align-items:center;gap:17px;padding:14px;background:linear-gradient(110deg,#d8eed9,#f4f6e9);border-radius:13px}
+.bioHead h2{margin:3px 0;font-size:22px}
+.bioHead small{font-family:mono;color:#356257}.bioHead .bust{flex:none;margin:0}
+.bioBody{padding:10px 13px;background:#f1f5ec;border-radius:10px}.bioBody summary{font-weight:600;cursor:pointer}.bioBody div{background:#fff5d9;padding:10px;border-left:3px solid #ca9433;margin-bottom:15px}.bioBody div p{margin:5px 0}
+#who>svg{flex:none}#portrait{position:relative}
+#portrait:after{content:"i";position:absolute;bottom:1px;right:1px;border:1px solid #f2ffef;color:#fffdf0;background:#164d40;border-radius:50%;width:19px;height:19px;font:600 14px/18px Georgia}
+#menu[data-mode=cc]{max-height:min(390px,78%);overflow:auto;overscroll-behavior:contain}
+#end .after p b,#end .after p span{display:block}#end .after p b{color:#ffe0a1;margin-bottom:9px}
+#end .after strong{font-size:clamp(26px,3.2vw,52px)}
+#mapTools{display:none}
+#board:has(#tray:not([hidden])) .surface{touch-action:none;overflow:hidden;position:relative}
+#board:has(#tray:not([hidden])) #view{touch-action:none;transform-origin:center}
+#tray.folded{display:none!important}
+#board:has(.folded) .surface{flex:1!important}
+.mentor:has(#cc[hidden]){min-height:68px}
+.mentor:has(#cc[hidden]) #portrait{width:62px}
+@media(max-width:1000px),(pointer:coarse),(orientation:landscape) and (max-height:560px){
+ #board:has(#tray:not([hidden])) #mapTools{display:flex;gap:5px;padding:5px 7px;justify-content:center;align-items:center;flex-shrink:0;background:#f8f7ed}
+ #mapTools button{min-height:35px;min-width:35px;font-size:14px;border:1px solid #c7d5c9;background:white;border-radius:8px;justify-content:center;padding:5px 8px}
+ #mapTools [aria-pressed=true]{color:white;background:#14584c}
+ #mapTools [data-map=fold]{color:#7c4e15;background:#fff0c9}
+ #mapTools [data-map=in],#mapTools [data-map=out]{font-size:20px;line-height:1}
+ .bioHead{gap:10px}.bioHead h2{font-size:19px}
+}
+@media(orientation:landscape) and (max-height:560px){
+ #board:has(#tray:not([hidden])) #mapTools{order:-1;flex-direction:column;gap:4px;padding:2px 4px;max-width:50px;overflow-y:auto;justify-content:safe center}
+ #mapTools button{font-size:11px;min-height:30px;width:41px;padding:4px 1px}
+ #mapTools [data-map=fold]{font-size:10px}
+ #menu[data-mode=cc]{max-height:70vh}
+ #end .after p b{margin-bottom:3px}
+}
+@media(max-width:650px){
+ #end .after strong{font-size:25px}
+ .stepLine{min-height:39px}
+ #inside .illustrated{gap:7px}
+ .mentor #cc{overflow-wrap:anywhere}
+ #portrait:after{height:16px;width:16px;font-size:12px;line-height:16px}
+}
+#sidebar .cmdDesk,.cmdDesk{margin-top:10px;padding:7px 9px;border:1px solid #c4d5c8;border-radius:9px;background:#f6f7ec;font:13px/1.5 mono,'Microsoft YaHei',sans-serif;color:#1a4f42}
+.cmdDesk summary{cursor:pointer;font-weight:600;text-align:left}
+.cmdDesk input{width:100%;min-width:0;background:#103732;color:#eff9eb;padding:8px;border:0;font:14px mono;border-radius:6px}
+.cmdDesk input::placeholder{color:#b5c9bf}
+.cmdDesk div{display:flex;gap:4px;margin-top:7px}
+.cmdDesk .matches{flex-wrap:wrap}
+#fab .cmdDesk button,.cmdDesk button{background:#e1eedf;color:#1b4738;font:12px mono;min-height:31px;padding:5px 7px}
+.cmdDesk output{display:block;white-space:pre-wrap}
+.proofBox,.guideText{font:14px/1.45 dm,'Microsoft YaHei',sans-serif;background:#fff1cb;color:#664217;border-left:3px solid #d59b35;margin:7px 0;padding:8px 11px}
+.proofBox{background:#e8f3ed;color:#184c3c;border-color:#3a8b6f}
+.proofBox small,.guideText small{display:block;margin-bottom:6px}
+#fab .proofBox button{min-height:32px;background:#fffdf6;color:#194535;font:13px mono;border:1px solid #9dbbad;border-radius:6px;padding:6px;margin:3px}
+#fab .proofBox button.fsel{background:#1c624e;color:white}
+.reportTable .pinReport{width:100%;font:17px mono;padding:8px;background:#e5efe4;margin:3px auto}
+#fab [data-f=hintDeep]{border:1px solid #c19240;background:#fff0c6;padding:7px 10px;color:#644619}
+#fab .factbar{flex-wrap:wrap}
+#fab .fpanel .probeid{font-size:16px}
+@media(max-width:740px){.cmdDesk input{font-size:16px}}
+
+#fab .studyPlot{display:block;width:100%;flex:1;min-height:0}
+#fab .sModes{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:9px 3px}
+#fab .sModes button{background:#e7f2eb;border:1px solid #bfd4c8;color:#1c453e;border-radius:7px;font:600 14px dm,'Microsoft YaHei',sans-serif;padding:7px 11px;min-height:37px}
+#fab .sModes .active,#fab .studyPass{background:#ffcf73;color:#453317}
+#fab .studyPass{padding:10px;text-align:center;border-radius:8px}
+#fab .windowGoal,#fab .windowBill{font-size:14px;line-height:1.55;margin:0}
+#fab .windowGoal+.controls>div{display:grid;grid-template-columns:1fr 35px 48px 35px;gap:5px}
+#fab .windowGoal+.controls button{width:35px;display:grid;place-items:center;min-height:34px}
+#fab .windowGoal+.controls label{font-size:14px}
+#fab .fright:has(.windowBill){gap:9px}
+#fab .fright:has(.windowBill) .guideText{margin:0}
+#fab .fright:has(.windowBill) .sModes{gap:4px;padding:0}
+#fab .fright:has(.windowBill) .sModes button{font-size:12px;padding:6px}
+#fab .fright .ffoot{flex-wrap:wrap}
+#fab .fright .ffoot .fa{flex:1;min-width:112px}
+#fab .fright .cmdDesk{margin:0}
+#fab .fCc{position:relative;display:flex;align-items:center;justify-content:center;font:700 12px dm,system-ui;min-width:46px;height:35px;border:1px solid #97b7ac73;border-radius:6px;white-space:nowrap;padding:0 4px}
+#fab .fCc select{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0;color:#16392f;background:white;font-size:16px}
+#fab .fCc:focus-within{outline:2px solid #f5bc66}
+@media(max-width:380px){#fab .fCc{min-width:38px;font-size:11px}}
+@media(max-width:620px) and (orientation:portrait){
+ #board .surface:has(#view[data-stack]){aspect-ratio:540/508;max-height:45dvh}
+ #board #view[data-stack] [data-pick] text{font-size:21px}
+}
+#fab .fhead .fCc span{display:inline!important;font:inherit;color:inherit}
+#fab .windowGoal+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#fab .windowGoal+.controls>div{display:grid;grid-template-columns:1fr 38px 1fr;gap:3px}
+#fab .windowGoal+.controls>div label{grid-column:1/-1;align-self:center;text-align:center}
+#fab .windowGoal+.controls>div button{width:100%}
+#fab .windowGoal+.controls>div output{text-align:center}
+#fab .fright:has(.windowBill) .fpanel {min-height:min-content}
+#fab #f-tools .errors{display:flex;flex-wrap:wrap;gap:5px}
+#fab #f-tools .errors button{font:600 13px mono,monospace;min-width:54px;min-height:30px;padding:6px 10px}
+#fab #f-tools .errors button.fsel{background:#903e2b;color:#fff}
+@media(orientation:landscape) and (max-height:560px){
+ #menu[data-mode=cc]:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;width:258px;max-height:calc(100dvh - 78px);overflow:auto}
+ #menu[data-mode=cc]>small{grid-column:1/-1}
+ #menu[data-mode=cc] button{min-height:35px;padding:5px 10px;text-align:start}
+}
+@media(orientation:portrait) and (max-width:620px){
+ #menu[data-mode=cc] {max-height:min(58dvh,380px);overflow:auto}
+}
+/* Keep feedback and transport in view on classroom laptops. */
+@media(min-width:961px) and (min-height:561px) and (max-height:975px){
+ body:not(.working) .mast{height:49px}
+ .mast .brand>img{width:34px;height:34px}
+ main>.intro{margin:12px 0 11px}
+ main>.intro h1{font-size:29px}
+ .player:not(.expanded,:fullscreen) .bar{padding:5px 14px;min-height:45px}
+ .player:not(.expanded,:fullscreen) .mentor{min-height:96px;padding-block:5px}
+ .player:not(.expanded,:fullscreen) #portrait{width:83px;height:83px;min-width:83px}
+ .player:not(.expanded,:fullscreen) #transport{min-height:52px;padding-block:5px}
+ .player:not(.expanded,:fullscreen) #tray{padding-block:7px}
+ .player:not(.expanded,:fullscreen) #board .surface{max-height:max(296px,calc(100dvh - 345px))}
+ .player:not(.expanded,:fullscreen) #board:has(#tray:not([hidden])) .surface{max-height:max(265px,calc(100dvh - 443px))}
+}
+@media(min-width:961px) and (min-height:561px) and (max-height:800px){
+ main>.intro{margin:8px 0 10px}
+ main>.intro>div{display:flex;align-items:center;gap:20px}
+ main>.intro .eyebrow{order:2;border-left:1px solid #c5cfc2;padding-left:15px}
+ main>.intro h1{font-size:25px;margin:0}
+ .player:not(.expanded,:fullscreen) #board .surface{max-height:max(288px,calc(100dvh - 306px))}
+ .player:not(.expanded,:fullscreen) #board:has(#tray:not([hidden])) .surface{max-height:max(252px,calc(100dvh - 403px))}
+}
+@media (min-width:961px) and (min-height:561px) and (pointer:coarse),(min-width:961px) and (max-width:1000px) and (min-height:561px){
+ .player:not(.expanded,:fullscreen) #board:has(#tray:not([hidden])){display:grid;grid-template-columns:54px minmax(0,1fr)}
+ .player:not(.expanded,:fullscreen) #board:has(#tray:not([hidden])) #mapTools{grid-row:1;grid-column:1;flex-direction:column;gap:6px;padding:2px}
+ .player:not(.expanded,:fullscreen) #board:has(#tray:not([hidden])) .surface{grid-row:1;grid-column:2}
+ .player:not(.expanded,:fullscreen) #board #mapTools button{width:46px;font-size:12px;padding:4px}
+ .player:not(.expanded,:fullscreen) #board :is(#tray,#readout){grid-column:1/-1}
+}

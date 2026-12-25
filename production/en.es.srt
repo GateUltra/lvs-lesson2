@@ -1,0 +1,280 @@
+1
+00:00:00,000 --> 00:00:02,870
+Dos dibujos del mismo inversor.
+
+2
+00:00:02,870 --> 00:00:07,065
+Uno cabe en una postal y el otro ocupa toda la mesa.
+
+3
+00:00:07,065 --> 00:00:11,460
+Sigue el cable que se bifurca hacia dos transistores.
+
+4
+00:00:11,460 --> 00:00:15,152
+¿Cuántas redes has recorrido?
+
+5
+00:00:15,152 --> 00:00:18,590
+Solo una. Al enderezar el cable,
+
+6
+00:00:18,590 --> 00:00:22,217
+los dos pines siguen conectados.
+
+7
+00:00:22,217 --> 00:00:24,840
+LVS necesita una referencia.
+
+8
+00:00:24,840 --> 00:00:29,850
+Partimos del esquema y dejamos el diseño físico para después.
+
+9
+00:00:29,850 --> 00:00:32,320
+Arriba está el PMOS.
+
+10
+00:00:32,320 --> 00:00:37,132
+Fíjate en el círculo de su puerta.
+
+11
+00:00:37,132 --> 00:00:40,350
+Arriba está mp1 y abajo mn1.
+
+12
+00:00:40,350 --> 00:00:45,347
+Cada dispositivo necesita su propio nodo.
+
+13
+00:00:45,347 --> 00:00:49,260
+Cada transistor tiene tres pines.
+
+14
+00:00:49,260 --> 00:00:53,417
+G es puerta, D drenador y S fuente.
+
+15
+00:00:53,417 --> 00:00:57,860
+La fuente está arriba en uno y abajo en el otro.
+
+16
+00:00:57,860 --> 00:01:00,037
+Lee las etiquetas.
+
+17
+00:01:00,037 --> 00:01:02,110
+Desde la entrada a,
+
+18
+00:01:02,110 --> 00:01:06,729
+las dos ramas forman un solo conductor.
+
+19
+00:01:06,729 --> 00:01:10,740
+Selecciona los dos pines a los que llega a.
+
+20
+00:01:10,740 --> 00:01:13,635
+Detente en la puerta.
+
+21
+00:01:13,635 --> 00:01:16,040
+Las dos puertas comparten a.
+
+22
+00:01:16,040 --> 00:01:20,961
+Tres segmentos y un solo nombre de red.
+
+23
+00:01:20,961 --> 00:01:23,070
+Sigue y hacia atrás.
+
+24
+00:01:23,070 --> 00:01:27,270
+Los drenadores forman la segunda red.
+
+25
+00:01:27,270 --> 00:01:34,164
+Sin alimentación faltarían dos conexiones importantes.
+
+26
+00:01:34,164 --> 00:01:37,700
+Selecciona cada fuente y luego su alimentación.
+
+27
+00:01:37,700 --> 00:01:41,452
+Consulta el esquema de la izquierda.
+
+28
+00:01:41,452 --> 00:01:43,890
+PMOS a VDD y NMOS a VSS.
+
+29
+00:01:43,890 --> 00:01:49,700
+Con entrada y salida son cuatro redes.
+
+30
+00:01:49,700 --> 00:01:57,017
+Reúne en un conjunto los puertos y las redes de los pines para eliminar duplicados.
+
+31
+00:01:57,017 --> 00:01:59,100
+Separa los dos dispositivos.
+
+32
+00:01:59,100 --> 00:02:03,848
+Desplaza las cuatro redes a la derecha sin perder los pines.
+
+33
+00:02:03,848 --> 00:02:06,600
+Es un grafo bipartito.
+
+34
+00:02:06,600 --> 00:02:12,333
+Cada arista une un dispositivo con una red.
+
+35
+00:02:12,333 --> 00:02:15,930
+Tres campos por arista.
+
+36
+00:02:15,930 --> 00:02:20,917
+Dispositivo mn1, pin G, red a.
+
+37
+00:02:20,917 --> 00:02:23,740
+En mn1, D va a y y S a VSS.
+
+38
+00:02:23,740 --> 00:02:28,219
+Un transistor aporta tres aristas.
+
+39
+00:02:28,219 --> 00:02:34,348
+Conecta ambos drenadores. ¿Puede una salida recibir dos aristas?
+
+40
+00:02:34,348 --> 00:02:36,650
+Sí, ambos van a y.
+
+41
+00:02:36,650 --> 00:02:42,824
+Dos dispositivos de tres pines dan seis aristas.
+
+42
+00:02:42,824 --> 00:02:47,000
+Abre la sección del esquema en el archivo.
+
+43
+00:02:47,000 --> 00:02:50,567
+Aparta por ahora el diseño físico.
+
+44
+00:02:50,567 --> 00:02:53,530
+Lee el identificador y el tipo.
+
+45
+00:02:53,530 --> 00:02:57,638
+Crea una arista etiquetada por cada pin.
+
+46
+00:02:57,638 --> 00:02:59,680
+La red a ya existe.
+
+47
+00:02:59,680 --> 00:03:04,710
+Reutiliza su nodo y añade la nueva arista de puerta.
+
+48
+00:03:04,710 --> 00:03:06,620
+Cuenta desde las redes.
+
+49
+00:03:06,620 --> 00:03:12,081
+Dos puertas, dos drenadores y dos alimentaciones suman seis aristas.
+
+50
+00:03:12,081 --> 00:03:16,510
+Separo los dispositivos y desvío y.
+
+51
+00:03:16,510 --> 00:03:20,398
+Observa la lista de la derecha.
+
+52
+00:03:20,398 --> 00:03:22,540
+Ninguna fila cambia. Las curvas,
+
+53
+00:03:22,540 --> 00:03:27,889
+la longitud y el orden del dibujo conservan las conexiones.
+
+54
+00:03:27,889 --> 00:03:32,810
+El grado cuenta las aristas de un nodo.
+
+55
+00:03:32,810 --> 00:03:37,686
+Las dos señales tienen grado dos.
+
+56
+00:03:37,686 --> 00:03:41,650
+Intercambio puerta y drenador abajo.
+
+57
+00:03:41,650 --> 00:03:46,125
+Los totales coinciden. ¿Lo aprobarías?
+
+58
+00:03:46,125 --> 00:03:55,222
+Compara el transistor inferior con la referencia y corrige dos conexiones.
+
+59
+00:03:55,222 --> 00:04:00,730
+G va a la entrada a y D a la salida y.
+
+60
+00:04:00,730 --> 00:04:04,937
+Las etiquetas distinguen los grafos.
+
+61
+00:04:04,937 --> 00:04:09,630
+Dos pines de un dispositivo pueden compartir red.
+
+62
+00:04:09,630 --> 00:04:12,788
+Conserva los dos registros.
+
+63
+00:04:12,788 --> 00:04:18,710
+Aquí hay tres pines. Otros modelos incluyen el cuerpo.
+
+64
+00:04:18,710 --> 00:04:22,294
+Lee todos los pines presentes.
+
+65
+00:04:22,294 --> 00:04:24,510
+Registra los tipos,
+
+66
+00:04:24,510 --> 00:04:29,658
+las cuatro redes y las seis conexiones de pines.
+
+67
+00:04:29,658 --> 00:04:34,030
+Dos dispositivos, cuatro redes y seis aristas.
+
+68
+00:04:34,030 --> 00:04:38,192
+Rastrea la fuente superior en el esquema.
+
+69
+00:04:38,192 --> 00:04:40,830
+La referencia está lista.
+
+70
+00:04:40,830 --> 00:04:46,847
+En el laboratorio hay un fallo oculto entre pines corrientes.
+

@@ -1,0 +1,284 @@
+1
+00:00:00,000 --> 00:00:02,960
+Two engineers have handed us drawings of the same inverter.
+
+2
+00:00:02,960 --> 00:00:06,599
+One fits on a postcard. The other sprawls across the desk.
+
+3
+00:00:06,599 --> 00:00:11,950
+Follow the copper from the input. It splits, takes two turns, and ends at two different transistors.
+
+4
+00:00:11,950 --> 00:00:14,222
+How many nets did you just follow?
+
+5
+00:00:14,222 --> 00:00:19,110
+Only one. We could straighten every bend and still reach the same two pins.
+
+6
+00:00:19,110 --> 00:00:21,326
+Let's record exactly what those pins touch.
+
+7
+00:00:21,326 --> 00:00:25,100
+Layout versus schematic, or LVS, needs a reference.
+
+8
+00:00:25,100 --> 00:00:29,795
+We'll build it from the schematic first. The layout can wait.
+
+9
+00:00:29,795 --> 00:00:32,100
+Here is the entire circuit from the course file.
+
+10
+00:00:32,100 --> 00:00:36,085
+The transistor at the top is a P MOS. Look for the little circle at its gate.
+
+11
+00:00:36,085 --> 00:00:39,560
+Its name is mp1. Down below sits mn1, our N MOS.
+
+12
+00:00:39,560 --> 00:00:44,759
+Give each device its own node, even if the symbols look alike.
+
+13
+00:00:44,759 --> 00:00:47,850
+This example records three pins per transistor.
+
+14
+00:00:47,850 --> 00:00:53,063
+G is the gate, D the drain, and S the source. Watch where each label lands.
+
+15
+00:00:53,063 --> 00:00:56,540
+The source is at the top on one device and at the bottom on the other.
+
+16
+00:00:56,540 --> 00:00:59,450
+Always read the pin label before tracing a wire.
+
+17
+00:00:59,450 --> 00:01:01,140
+Start at the input port, a.
+
+18
+00:01:01,140 --> 00:01:05,791
+At this junction, the two branches still belong to a single continuous conductor.
+
+19
+00:01:05,791 --> 00:01:09,590
+Your turn. Touch both pins reached by a. Stop at each gate.
+
+20
+00:01:09,590 --> 00:01:13,084
+Don't cross through the transistor to the other side.
+
+21
+00:01:13,084 --> 00:01:19,302
+The upper gate and the lower gate share a. On the page we drew three wire segments. In memory we only need one net name.
+
+22
+00:01:19,302 --> 00:01:25,404
+Move across to the output, y. Trace it back from the right. The two drains meet here, on a second net.
+
+23
+00:01:25,404 --> 00:01:28,740
+Have we finished? Imagine taking the inverter off its power supply.
+
+24
+00:01:28,740 --> 00:01:31,678
+Two important connections would disappear from our record.
+
+25
+00:01:31,678 --> 00:01:33,650
+Complete the two source connections yourself.
+
+26
+00:01:33,650 --> 00:01:39,234
+Pick a source pin, then tap its supply rail. Use the schematic as your guide.
+
+27
+00:01:39,234 --> 00:01:43,590
+The P device goes up to VDD. The N device goes down to VSS.
+
+28
+00:01:43,590 --> 00:01:46,939
+Counting input and output as well, we have four nets.
+
+29
+00:01:46,939 --> 00:01:51,090
+When reading the file, collect the port names and all the names on the pins.
+
+30
+00:01:51,090 --> 00:01:54,567
+Keep each distinct name once. A set does just that.
+
+31
+00:01:54,567 --> 00:01:58,150
+Now lift the two devices off the drawing. Keep their names.
+
+32
+00:01:58,150 --> 00:02:01,844
+Pull the four nets to the other side and keep the pins attached.
+
+33
+00:02:01,844 --> 00:02:04,850
+We call this a bipartite graph. A square represents a device.
+
+34
+00:02:04,850 --> 00:02:09,008
+A circle represents a net. Every edge runs between those two groups.
+
+35
+00:02:09,008 --> 00:02:11,980
+Read this edge aloud. Device mn1, pin G, net a.
+
+36
+00:02:11,980 --> 00:02:17,324
+Those three fields tell us precisely which terminal belongs to which net.
+
+37
+00:02:17,324 --> 00:02:22,400
+Stay with mn1. Its drain takes us to y, and its source takes us to VSS.
+
+38
+00:02:22,400 --> 00:02:25,342
+That's three edges on one transistor.
+
+39
+00:02:25,342 --> 00:02:28,900
+I've left two gaps in the graph. Connect the two drains.
+
+40
+00:02:28,900 --> 00:02:32,031
+Can a single output node accept both edges?
+
+41
+00:02:32,031 --> 00:02:38,950
+Yes. Both drains end at y. Two devices with three recorded pins each give six edges.
+
+42
+00:02:38,950 --> 00:02:42,496
+A shared net still gets one edge per pin.
+
+43
+00:02:42,496 --> 00:02:44,720
+Let's try the same operation on the actual input.
+
+44
+00:02:44,720 --> 00:02:48,988
+Open the schematic section of tiny L V S. Leave the layout section closed.
+
+45
+00:02:48,988 --> 00:02:51,180
+For each device, read its identifier and type.
+
+46
+00:02:51,180 --> 00:02:56,074
+Then walk through its pin table. Every entry gives you one labelled edge.
+
+47
+00:02:56,074 --> 00:03:00,880
+Here comes a again. The set already contains that name, so reuse the circle.
+
+48
+00:03:00,880 --> 00:03:03,719
+We still append a fresh edge for this gate.
+
+49
+00:03:03,719 --> 00:03:05,770
+Check the result from the net side.
+
+50
+00:03:05,770 --> 00:03:12,762
+Two gate connections, two drain connections, and one at each supply. They add up to six.
+
+51
+00:03:12,762 --> 00:03:19,916
+May I borrow your diagram? I'll slide the devices apart and carry the output all the way around the back. Watch the edge list.
+
+52
+00:03:19,916 --> 00:03:23,490
+Not a single row changed. A bend, a longer line,
+
+53
+00:03:23,490 --> 00:03:28,214
+even a different order on the page leaves the same labelled connections.
+
+54
+00:03:28,214 --> 00:03:32,710
+Here is another quick test. Count the edges arriving at each circle.
+
+55
+00:03:32,710 --> 00:03:36,686
+That number is its degree. The two signal nets both have degree two.
+
+56
+00:03:36,686 --> 00:03:40,640
+Now I'll quietly exchange the gate and drain connections on the lower device.
+
+57
+00:03:40,640 --> 00:03:44,546
+Everything still adds up. Would you sign this drawing?
+
+58
+00:03:44,546 --> 00:03:50,100
+Put the lower device right. Select each suspect pin and reconnect it to the net specified in the reference.
+
+59
+00:03:50,100 --> 00:03:52,671
+You have two connections to repair.
+
+60
+00:03:52,671 --> 00:03:56,250
+Look closely at the gate. It belongs to a. The drain belongs to y.
+
+61
+00:03:56,250 --> 00:03:59,690
+We needed the pin labels to tell these two drawings apart.
+
+62
+00:03:59,690 --> 00:04:04,520
+In another design two pins might even land on the very same net.
+
+63
+00:04:04,520 --> 00:04:08,609
+If we kept only the two endpoints, we'd lose a pin record.
+
+64
+00:04:08,609 --> 00:04:13,930
+Our input names just three pins per device. Other models may include a body terminal.
+
+65
+00:04:13,930 --> 00:04:17,475
+Always build from the pin records you actually have.
+
+66
+00:04:17,475 --> 00:04:20,100
+Let's hand over a graph somebody else can check.
+
+67
+00:04:20,100 --> 00:04:24,930
+List the device types, name all four nets, and keep those six pin records together.
+
+68
+00:04:24,930 --> 00:04:29,690
+Compare it with the course example. Two devices, four nets, six edges.
+
+69
+00:04:29,690 --> 00:04:33,717
+For a final check, trace the row for the upper source back to the drawing.
+
+70
+00:04:33,717 --> 00:04:39,290
+You now have the schematic half of an LVS check. In the lab, you'll get a much less obvious fault.
+
+71
+00:04:39,290 --> 00:04:42,479
+Start with the pin that looks perfectly ordinary.
+

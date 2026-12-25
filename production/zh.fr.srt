@@ -1,0 +1,276 @@
+1
+00:00:00,000 --> 00:00:02,670
+Deux plans du même inverseur.
+
+2
+00:00:02,670 --> 00:00:06,599
+L’un tient sur une carte postale, l’autre couvre la table.
+
+3
+00:00:06,599 --> 00:00:10,580
+Suis le fil qui se divise vers deux transistors.
+
+4
+00:00:10,580 --> 00:00:14,222
+Combien de nets as-tu parcourus ?
+
+5
+00:00:14,222 --> 00:00:17,190
+Un seul. Même en tendant le fil,
+
+6
+00:00:17,190 --> 00:00:21,326
+on rejoint les deux mêmes broches.
+
+7
+00:00:21,326 --> 00:00:25,500
+Pour le LVS, établissons la référence avec le schéma.
+
+8
+00:00:25,500 --> 00:00:29,795
+Le dessin physique viendra ensuite.
+
+9
+00:00:29,795 --> 00:00:31,900
+Le PMOS est en haut.
+
+10
+00:00:31,900 --> 00:00:36,085
+Repère le petit cercle sur sa grille.
+
+11
+00:00:36,085 --> 00:00:39,560
+En haut, mp1. En bas, mn1.
+
+12
+00:00:39,560 --> 00:00:44,759
+Chaque composant a son propre sommet.
+
+13
+00:00:44,759 --> 00:00:47,900
+Trois broches par transistor.
+
+14
+00:00:47,900 --> 00:00:53,063
+G désigne la grille, D le drain, S la source.
+
+15
+00:00:53,063 --> 00:00:57,550
+La source est en haut pour l’un, en bas pour l’autre.
+
+16
+00:00:57,550 --> 00:00:59,450
+Lis les étiquettes.
+
+17
+00:00:59,450 --> 00:01:01,210
+Depuis l’entrée a,
+
+18
+00:01:01,210 --> 00:01:05,791
+les deux branches appartiennent au même fil.
+
+19
+00:01:05,791 --> 00:01:09,870
+Sélectionne les deux broches reliées à a.
+
+20
+00:01:09,870 --> 00:01:13,084
+Arrête-toi à la grille.
+
+21
+00:01:13,084 --> 00:01:19,302
+Les deux grilles partagent a. Trois segments, un seul nom de net.
+
+22
+00:01:19,302 --> 00:01:25,404
+Remonte depuis y. Les deux drains forment le second net.
+
+23
+00:01:25,404 --> 00:01:27,520
+Sans l’alimentation,
+
+24
+00:01:27,520 --> 00:01:31,678
+il manquerait deux connexions importantes.
+
+25
+00:01:31,678 --> 00:01:39,234
+Sélectionne chaque source puis son alimentation à l’aide du schéma de gauche.
+
+26
+00:01:39,234 --> 00:01:42,370
+PMOS sur VDD et NMOS sur VSS.
+
+27
+00:01:42,370 --> 00:01:46,939
+Avec l’entrée et la sortie, cela donne quatre nets.
+
+28
+00:01:46,939 --> 00:01:54,567
+Réunis les noms de ports et de nets dans un ensemble pour éliminer les doublons.
+
+29
+00:01:54,567 --> 00:01:56,850
+Détache les deux composants.
+
+30
+00:01:56,850 --> 00:02:01,844
+Déplace les quatre nets à droite en conservant les liaisons.
+
+31
+00:02:01,844 --> 00:02:04,630
+C’est un graphe biparti.
+
+32
+00:02:04,630 --> 00:02:09,008
+Chaque arête relie un composant à un net.
+
+33
+00:02:09,008 --> 00:02:12,660
+Trois champs par arête.
+
+34
+00:02:12,660 --> 00:02:17,324
+Composant mn1, broche G, net a.
+
+35
+00:02:17,324 --> 00:02:21,100
+Sur mn1, D rejoint y et S rejoint VSS.
+
+36
+00:02:21,100 --> 00:02:25,342
+Un transistor donne trois arêtes.
+
+37
+00:02:25,342 --> 00:02:27,340
+Relie les deux drains.
+
+38
+00:02:27,340 --> 00:02:32,031
+La même sortie peut-elle recevoir deux arêtes ?
+
+39
+00:02:32,031 --> 00:02:35,830
+Oui, tous deux rejoignent y.
+
+40
+00:02:35,830 --> 00:02:42,496
+Deux composants à trois broches donnent six arêtes.
+
+41
+00:02:42,496 --> 00:02:46,230
+Ouvre la partie schéma du fichier.
+
+42
+00:02:46,230 --> 00:02:48,988
+Laisse le dessin physique de côté.
+
+43
+00:02:48,988 --> 00:02:52,460
+Lis l’identifiant et le type.
+
+44
+00:02:52,460 --> 00:02:56,074
+Crée une arête étiquetée par broche.
+
+45
+00:02:56,074 --> 00:02:58,290
+Le net a existe déjà.
+
+46
+00:02:58,290 --> 00:03:03,719
+Réutilise le sommet et ajoute l’arête de grille.
+
+47
+00:03:03,719 --> 00:03:05,770
+Côté nets, deux grilles,
+
+48
+00:03:05,770 --> 00:03:12,762
+deux drains et deux alimentations donnent six arêtes.
+
+49
+00:03:12,762 --> 00:03:17,210
+J’écarte les composants et dévie la sortie y.
+
+50
+00:03:17,210 --> 00:03:19,916
+Observe la liste à droite.
+
+51
+00:03:19,916 --> 00:03:21,660
+Aucune ligne ne change.
+
+52
+00:03:21,660 --> 00:03:28,214
+Les coudes, la longueur et la disposition préservent les liaisons.
+
+53
+00:03:28,214 --> 00:03:32,710
+Le degré compte les arêtes incidentes.
+
+54
+00:03:32,710 --> 00:03:36,686
+Chaque signal est de degré deux.
+
+55
+00:03:36,686 --> 00:03:40,380
+J’inverse grille et drain en bas.
+
+56
+00:03:40,380 --> 00:03:44,546
+Les totaux sont justes. Validerais-tu ?
+
+57
+00:03:44,546 --> 00:03:52,671
+Compare le transistor du bas à la référence et corrige deux liaisons.
+
+58
+00:03:52,671 --> 00:03:54,870
+G rejoint a et D rejoint y.
+
+59
+00:03:54,870 --> 00:03:59,690
+Les étiquettes des broches font la différence.
+
+60
+00:03:59,690 --> 00:04:06,230
+Deux broches du même composant peuvent partager un net.
+
+61
+00:04:06,230 --> 00:04:08,609
+Garde les deux arêtes.
+
+62
+00:04:08,609 --> 00:04:11,340
+Ici, on compte trois broches.
+
+63
+00:04:11,340 --> 00:04:17,475
+D’autres modèles incluent le substrat. Lis toutes les broches.
+
+64
+00:04:17,475 --> 00:04:19,860
+Note les types,
+
+65
+00:04:19,860 --> 00:04:24,930
+les quatre nets et les six liaisons de broches.
+
+66
+00:04:24,930 --> 00:04:29,740
+Deux composants, quatre nets, six arêtes.
+
+67
+00:04:29,740 --> 00:04:33,717
+Retrouve la source du haut sur le schéma.
+
+68
+00:04:33,717 --> 00:04:36,390
+La référence est prête.
+
+69
+00:04:36,390 --> 00:04:42,479
+Au labo, une erreur se cache parmi des broches ordinaires.
+

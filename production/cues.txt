@@ -1,0 +1,40 @@
+# Mentor responses
+qgate|0|Trace the input back to the two transistor pins. Tap both ends of that fork.|沿输入的分岔追到晶体管。点出分岔末端的两个引脚。
+qrail|0|Wire each source to its own supply. Read the label beside the source first.|给两个源极接上各自的供电网络。先看源极旁边的标签。
+qdrain|0|Both drains need a destination. Connect one at a time to the net on the right.|两个漏极都需要去处。依次把它们接到右边的网络。
+qfix|1|Compare the lower transistor with the reference. Put the gate and drain back on the correct nets.|对照基准看下管。把栅极和漏极接回正确的网络。
+qreport|0|Rebuild all six edges. Then open the report and inspect any pin you like.|重建全部六条边，再打开报告，随便挑一个引脚核查。
+gateok|0|Exactly. One input net, two gate pins. The branch point hasn't added a net.|对了。一个输入网络，两个栅极。分岔处没有增加网络。
+railok|0|Good. Both supplies are present. Neither one can be omitted from the reference.|很好。供电和地都齐了。基准里两者都要有。
+drainok|0|There it is. Two distinct edges end at a single output node.|看到了吧。两条不同的边，共用同一个输出节点。
+fixok|1|Now every pin agrees. Notice that the totals never moved.|现在每个引脚都对上了。注意，前后总数完全没有变化。
+reportok|0|Six labelled connections verified. You can save the graph and inspect the original input.|六条连接已核对。现在可以保存连接图，查看原始输入。
+gatebad|0|Stop at a terminal marked G. Tap an accidental selection again to clear it.|走到标着 G 的端子就停。误选的引脚再点一次就能取消。
+railbad|0|Look at the source on the P transistor. Its wire rises to the positive supply.|看看 P 管的源极。它的导线向上通到正电源。
+drainbad|0|Trace both terminals marked D. Their branches meet at the output, y.|沿着标有 D 的两个端子追踪。两条支路汇合在输出 y。
+fixbad|1|Trace the input to the lower gate. Its other signal pin must reach the output.|从输入找到下管的栅极。另一个信号引脚要通到输出。
+reportbad|0|Compare the rows in order. Start with the gates, then the drains, then check each source separately.|按行核对。先看两个栅极，再看两个漏极，最后分别检查源极。
+blank|0|I can still see an open terminal. Select it, then select a net to finish that edge.|还有端子悬空。先点端子，再点网络，就能补上这条边。
+gate|1|One report says every total matches. Your next job is to find out what the totals missed.|报告显示所有计数都匹配。接下来的任务，是找出计数漏掉的问题。
+first|0|Six pins are waiting. Use the drawing to rebuild the inverter, one edge at a time.|六个引脚正在等你。对照图纸，一条边一条边地重建反相器。
+first1|0|Follow both gates to the input and both drains to the output.|两个栅极都追到输入，两个漏极都追到输出。
+first2|0|The two sources split. Take the P source high and the N source low.|两个源极要分开。P 管的源极接高电位，N 管的源极接低电位。
+firstok|0|The reference is complete. Keep an eye on the middle net in the next circuit.|基准图完成了。下一个电路里，要特别留意中间网络。
+both|1|Two inverters in a row. Two drains have changed places. Put them right without disturbing the other pins.|两个反相器前后串联。两个漏极接反了。请只修正这两处。
+both1|1|Trace the first stage output. It must feed both gates of the second stage.|先追踪第一级输出。它要接到第二级的两个栅极。
+both2|1|Check the P drain in stage one and the N drain in stage two. The first belongs to the middle net.|检查第一级 P 管和第二级 N 管的漏极。前者应接到中间网络。
+bothbad|1|Compare the stage numbers. Both drains in stage one belong to the middle net. Both in stage two go to the output.|核对级数。第一级两个漏极都接中间网络，第二级两个漏极都接输出。
+bothok|1|Both stages agree with the reference now. The next report hides more than one swap.|现在两级都与基准一致。下一份报告里藏着不止一对错接。
+fabopen|1|Open the night shift ticket. Six devices, eighteen pin records. Even the net degrees look right.|打开夜班工单。六个器件，十八条引脚记录。连网络的度数都看起来正确。
+bench|1|Start with an internal net. Probe the output inverter's gates, then bind the two anonymous net names.|先看内部网络。探查输出反相器的两个栅极，再绑定两个匿名网络。
+bind|1|One internal net feeds both output gates. The other joins the two N devices in the stack. Which is which?|一个内部网络接输出级的两个栅极，另一个串接两只 N 管。分清它们。
+alias|1|Recheck the aliases. The two output gates are reliable witnesses. They share the first stage output.|请复核别名。输出级的两个栅极是可靠线索，它们共用第一级输出。
+look|1|Select a row to probe its expected and observed connections together. Is the pin role correct?|点选一行，同时追踪预期连接和实际连接。引脚的角色对得上吗？
+pairhint|1|The two input groups are balanced, but the N gates may be on the opposite inputs. Compare them with the P gates.|两组输入的数目相等，但 N 管的栅极可能接反了。请对照 P 管的栅极。
+stack|1|The upper P drains must meet. Now inspect the drain at the bottom of the N stack.|上方两个 P 管的漏极必须汇合。接着检查串联支路下方 N 管的漏极。
+pinbad|1|The highlighted row still disagrees. Use the reference net and its binding to choose the correct extracted name.|高亮行仍不一致。根据基准网络和绑定关系，选择正确的提取网络名。
+budget|1|That revision touches more than four pins. Restore any good pins you changed, or undo your last edit.|修订涉及的引脚超过四个。请还原误改的正确引脚，或撤销上一步。
+ready|1|The counts look fine. Now run a comparison on all eighteen pin records.|计数看起来没问题。现在对全部十八条引脚记录运行比对。
+review|1|Every labelled edge agrees. Review the four changes against the original before you sign.|每一条带标记的边都对上了。签字前，请对照原始记录复核四处修改。
+sign|1|The revision is recorded. You caught the fault that a simple count would have missed.|修订已归档。你找到了单靠计数会漏掉的故障。
+stale|1|The connections changed after the last run. Compare again to refresh the report.|上次检查后连接发生了变化。请再次运行比对，更新报告。
